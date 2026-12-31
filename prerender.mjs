@@ -40,7 +40,7 @@ for (const path of paths) {
   write(path, template.replace(/<title>.*?<\/title>/,'').replace(/<meta name="description"[^>]*>/,()=>head)
     .replace('<div id="root"></div>',()=>'<div id="root">'+body+'</div>'))
 }
-for (const [alias,path] of Object.entries({'/courses/':'/services/', '/admissions/':'/#contact', '/contact/':'/#contact', '/programmes/':'/workshops/#programmes', '/approach/':'/#approach', '/services/workshops/':'/workshops/'})) {
+for (const [alias,path] of Object.entries({'/courses/':'/services/', '/admissions/':'/#contact', '/contact/':'/#contact', '/programmes/':'/workshops/', '/approach/':'/#approach', '/services/workshops/':'/workshops/'})) {
   write(alias, '<!doctype html><meta charset="utf-8"><title>'+brand+'</title><link rel="canonical" href="'+origin+path+'"><meta http-equiv="refresh" content="0;url='+basePath+path+'"><a href="'+basePath+path+'">Continue</a>')
 }
 writeFileSync('dist/404.html','<!doctype html><title>Page not found | '+brand+'</title><meta name="robots" content="noindex"><h1>Page not found</h1><a href="'+basePath+'/">Return to Naavi EduWorks</a>')

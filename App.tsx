@@ -3,7 +3,7 @@ import { BrowserRouter, Link, NavLink, Navigate, Route, Routes, useLocation, use
 import { ChevronDown, Menu, X } from 'lucide-react'
 import Home from './Home'
 import About from './About'
-import Services, { areas } from './Services'
+import Services, { ProfessionalDevelopment } from './Services'
 import Workshops from './Workshops'
 import { metadata, pages } from './seo'
 
@@ -32,7 +32,7 @@ function Header() {
           <NavLink to={url} className={({isActive})=>isActive&&!resources?'active':''}>{title}</NavLink>
           {url==='/services/' && <>
             <button aria-label="Service areas" aria-expanded={expanded} onClick={()=>setExpanded(!expanded)}><ChevronDown/></button>
-            {expanded && <div className="dropdown">{areas.map(([id,,name])=><Link to={url+'#'+id} key={id}>{name}</Link>)}</div>}
+            {expanded && <div className="dropdown"><Link to="/services/professional-development/">Professional Development</Link></div>}
           </>}
         </div>)}
       <Link className="pill navy" state={{view:hash}} to="#contact">Contact Us</Link>
@@ -81,9 +81,10 @@ export function Site() {
         <Route path="/" element={<Home/>}/>
         <Route path="/about" element={<About/>}/>
         <Route path="/services" element={<Services/>}/>
+        <Route path="/services/professional-development" element={<ProfessionalDevelopment/>}/>
         <Route path="/workshops" element={<Workshops/>}/>
         <Route path="/contact" element={<Navigate to="/#contact" replace/>}/>
-        <Route path="/programmes" element={<Navigate to="/workshops/#programmes" replace/>}/>
+        <Route path="/programmes" element={<Navigate to="/workshops/" replace/>}/>
         <Route path="*" element={<Navigate to="/" replace/>}/>
       </Routes>
     </main>

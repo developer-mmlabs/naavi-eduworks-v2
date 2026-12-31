@@ -1,33 +1,67 @@
-import { CircleArrowRight, FlagTriangleRight, Layers, Network, School, Sprout, Users } from 'lucide-react'
-import { Hero, Banner, Features, Photo } from './Design'
+import { ArrowRight } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Action, Photo } from './Design'
 
-export const areas = [
-  ['development',Users,'Professional Development','Teacher training, ongoing capacity building and professional learning programmes.',179,508],
-  ['consulting',School,'School Consulting','Strategic and operational support to strengthen teaching, learning and overall school effectiveness.',453,508],
-  ['setup',Layers,'School Setup & Design','End-to-end support to conceptualise, plan and establish new schools.',726,508],
-  ['curriculum',Sprout,'Curriculum & Learning Design','Design of engaging, contextual and child-centred curricula and learning experiences.',185,688],
-  ['leadership',FlagTriangleRight,'Leadership Development','Learning programmes for school leaders to build vision, capacity and purposeful change.',448,688],
-  ['support',Network,'Related School Support','Specialised support in assessment, inclusion, wellbeing, parent engagement and more.',731,688]
-] as const
+const services = [
+  { title: 'Professional Development', copy: 'Purposeful, practice-based learning for teachers, leaders and school teams.', icon: 64, photo: 36, to: '/services/professional-development/' },
+  { title: 'School Advisory', copy: 'Strategic and end-to-end support for school setup, development and ongoing improvement.', icon: 376, photo: 346 },
+  { title: 'Learning Space Design', copy: 'Thoughtful, child-centred and sustainable learning environments that enable curiosity and belonging.', icon: 676, photo: 652 },
+  { title: 'Research & Innovation', copy: 'Inquiry, research and design thinking to explore, test and scale meaningful practices in education.', icon: 984, photo: 958 }
+]
 
-export default function Services(){
+const learningAreas = [
+  { title: 'Teacher Training', copy: 'Build strong pedagogical understanding, practical classroom strategies and reflective practice.', icon: 65 },
+  { title: 'Leadership Development', copy: 'Empower school leaders to drive vision, nurture teams and lead sustainable change.', icon: 374 },
+  { title: 'Workshops', copy: 'Focused, hands-on learning experiences on contemporary themes in education.', icon: 677 },
+  { title: 'Continuous Professional Learning', copy: 'Ongoing learning journeys through structured programmes, cohorts and learning communities.', icon: 983 }
+]
+
+export function ServiceCards() {
+  return <section className="service-grid" aria-label="Our services">
+    {services.map(({ title, copy, icon, photo, to }) =>
+      <article key={title}>
+        <Photo className="service-icon" sheet="services" box={[icon, 401, 94, 69]}/>
+        <h2>{to ? <Link to={to}>{title}<ArrowRight className="service-arrow"/></Link> : title}</h2>
+        <p>{copy}</p>
+        <Photo className="service-picture" sheet="services" box={[photo, 662, 289, 167]}/>
+      </article>
+    )}
+  </section>
+}
+
+export default function Services() {
   return <>
-    <Hero sheet="services" label="Our Services" title="Professional Development & School Consulting">
-      <p>End-to-end support for educators and schools — from building teacher capacity to designing learning experiences and creating future-ready schools.</p>
-    </Hero>
-    <section className="areas">
-      <div className="eyebrow">What We Offer</div><h2>Our Service Areas</h2>
-      <div>{areas.map(([id,Icon,title,copy,x,y])=><article id={id} key={id}>
-        <span className="symbol"><Icon/></span><h3>{title}</h3><p>{copy}</p>
-        <Photo sheet="services" box={[x,y,98,y===508?149:154]}/>
-      </article>)}</div>
-    </section>
-    <section className="methods">
-      <Photo sheet="services" box={[6,873,325,216]}/>
-      <div><div className="eyebrow">Our Approach</div><h2>Collaborative. Practical. Impactful.</h2>
-        <Features className="colored" items={[[Sprout,'Grounded in Practice','Real classrooms. Real solutions.'],[Users,'People Centred','For educators, leaders and learning communities.'],[Layers,'Tailored and Contextual',"Designed for your school’s unique needs and goals."],[CircleArrowRight,'Sustainable Impact','Builds long-term capacity and independence.']]}/>
+    <section className="service-intro">
+      <div>
+        <small>Our Services</small>
+        <h1>Supporting Educators, Schools and Learning Spaces</h1>
+        <p>A comprehensive suite of services to develop people, strengthen institutions and design meaningful learning experiences.</p>
       </div>
+      <Photo sheet="services" box={[600, 87, 680, 279]} alt="Tree-lined school courtyard"/>
     </section>
-    <Banner title="Let’s Build Stronger Learning Communities" action="Enquire Now">Talk to us about teacher development, school growth or a new school setup.</Banner>
+    <ServiceCards/>
+  </>
+}
+
+export function ProfessionalDevelopment() {
+  return <>
+    <section className="service-intro development">
+      <div>
+        <small>Professional Development</small>
+        <h1>Developing educators.<br/>Transforming schools.</h1>
+        <p>Purposeful, practice-based professional learning that builds confident educators, effective leaders and thriving, future-ready schools.</p>
+        <Action to="/workshops/">Explore Programmes</Action>
+      </div>
+      <Photo sheet="development" box={[517, 89, 763, 399]} alt="Educators taking part in a group discussion"/>
+    </section>
+    <section className="service-grid learning" aria-label="Professional development areas">
+      {learningAreas.map(({ title, copy, icon }) =>
+        <article key={title}>
+          <Photo className="service-icon" sheet="development" box={[icon, 540, 105, 75]}/>
+          <h2>{title}</h2>
+          <p>{copy}</p>
+        </article>
+      )}
+    </section>
   </>
 }

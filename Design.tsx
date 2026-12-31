@@ -3,38 +3,40 @@ import { ArrowRight, type LucideIcon } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import home from './Home.jpeg'
 import about from './About-us.jpeg'
-import services from './Our-services.jpeg'
-import workshops from './Workshops1.jpeg'
+import services from './our-services-new.jpeg'
+import development from './Professional Development.jpeg'
 import leadership from './Workshops2.jpeg'
 import programmes from './Workshops3.jpeg'
 
-const sheets = {home, about, services, workshops, leadership, programmes}
+const sheets = {home, about, services, development, leadership, programmes}
 type Sheet = keyof typeof sheets
 type Box = [number,number,number,number]
 
-// Each supplied layout is an 853 × 1280 sprite sheet. Only the photo
-// rectangle is visible, with the surrounding content rendered as HTML.
+// Position each image region using its coordinates in the supplied layout.
 export function Photo({sheet, box, alt='', className=''}: {
   sheet: Sheet, box: Box, alt?: string, className?: string
 }) {
   const [x,y,w,h] = box
+  const landscape = sheet === "services" || sheet === "development"
+  const [width,height] = landscape ? [1280,853] : [853,1280]
   return <div className={'photo '+className} style={{aspectRatio:w+'/'+h}}>
     <img src={sheets[sheet]} alt={alt} style={{
-      width:85300/w+'%',height:128000/h+'%',left:-100*x/w+'%',top:-100*y/h+'%'
+      width:100*width/w+'%',height:100*height/h+'%',left:-100*x/w+'%',top:-100*y/h+'%'
     }}/>
   </div>
 }
 
-const heroes: Record<Sheet,Box> = {
-  home:[393,91,429,253], about:[390,100,433,273], services:[380,101,441,293],
-  workshops:[390,87,427,263], programmes:[391,89,431,275], leadership:[440,96,381,252]
+type HeroSheet = Exclude<Sheet, 'services' | 'development'>
+const heroes: Record<HeroSheet,Box> = {
+  home:[393,91,429,253], about:[390,100,433,273],
+  programmes:[391,89,431,275], leadership:[440,96,381,252]
 }
 export function Hero({sheet,label,title,children}:{
-  sheet:Sheet,label?:string,title:ReactNode,children:ReactNode
+  sheet:HeroSheet,label?:string,title:ReactNode,children:ReactNode
 }) {
   return <section className={'hero '+sheet}>
     <div>
-      {sheet==='leadership' && <Link className="back" to="/workshops/#programmes">← Back to Workshops &amp; Programmes</Link>}
+      {sheet==='leadership' && <Link className="back" to="/workshops/">← Back to Workshops and Professional Programs</Link>}
       {label && <div className="eyebrow">{label}</div>}
       <h1>{title}</h1>{children}
     </div>

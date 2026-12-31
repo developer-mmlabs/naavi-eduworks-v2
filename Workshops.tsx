@@ -1,64 +1,21 @@
-import { ArrowRight, BriefcaseBusiness, CalendarDays, CirclePlay, Clock, Compass, Layers, Lightbulb, Mail, MapPin, Settings, Sprout, Target, User, Users } from 'lucide-react'
+import { BriefcaseBusiness, CalendarDays, Clock, Layers, Lightbulb, Mail, MapPin, Settings, Sprout, Target, User, Users } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { Action, Banner, Features, Hero, Photo, type Item } from './Design'
-
-const workshops = [
-  [32,'Early Years Education','From Teaching to Facilitating','Building inquiry-led, child-centred classrooms in the early years.'],
-  [437,'Pedagogical Practice','The Reflective Educator','Observation, documentation and reflective practice for deeper learning.']
-] as const
-
-const tabs = [
-  [CalendarDays,'Upcoming Workshops','#upcoming'],
-  [Layers,'Professional Programmes','#programmes'],
-  [Users,'School-based Training','#training'],
-  [CirclePlay,'Past Workshops','#past']
-] as const
-
-export default function Workshops(){
-  const {hash,state} = useLocation()
-  const view = hash==='#contact' ? state?.view : hash
-  if(view==='#programmes') return <Programmes/>
-  if(view==='#leadership') return <Leadership/>
-  return <>
-    <Hero sheet="workshops" label="Workshops & Programmes" title="Professional Learning for Educators">
-      <p>Practical, inspiring and research-informed workshops and programmes that strengthen teaching, learning and school practice.</p>
-      <Action to="#upcoming">Explore Upcoming Workshops</Action>
-    </Hero>
-    <section className="tabs">
-      {tabs.map(([Icon,label,url])=><Link key={url} className={(view || '#upcoming')===url?'active':''} to={url}><Icon/>{label}</Link>)}
-    </section>
-    {view==='#past'?<section id="past"><h2>Past Workshops</h2><p>No past workshops are listed yet.</p></section>:
-    <section id="upcoming"><h2>Upcoming Workshops</h2><p>Hands-on, engaging workshops for educators and school teams.</p>
-      <div className="events">{workshops.map(([x,category,title,copy])=>
-        <Link key={title} to="#contact" state={{subject:title,view}}>
-          <Photo sheet="workshops" box={[x,538,382,161]}/>
-          <div><small>{category}</small><h3>{title}</h3><p>{copy}</p>
-            <div className="date"><CalendarDays/>To be announced <MapPin/>Bengaluru <ArrowRight className="round"/></div>
-          </div>
-        </Link>)}</div>
-    </section>}
-    <section id="resources"><h2>Our Programme Focus</h2><p>A growing suite of workshops and learning programmes across key areas of school education.</p>
-      <Features className="tiles" items={[[Sprout,'Early Years Practice'],[Layers,'Inquiry & Play-Based Learning'],[Users,'Assessment & Documentation'],[Sprout,'Curriculum & Learning Design'],[Compass,'Leadership for Learning']]}/>
-      {view==='#resources' && <Action to="#leadership">Strategic School Leadership · Programme Structure</Action>}
-    </section>
-    <section className="training" id="training">
-      <Photo sheet="workshops" box={[18,1048,277,143]}/>
-      <div><h2>Bring Professional Learning to Your School</h2><p>Customised workshops and professional development programmes for your teaching team.</p></div>
-      <Action>Enquire Now</Action>
-    </section>
-  </>
-}
 
 const title = 'Strategic School Leadership'
 const subtitle = 'Designing, Implementing and Sustaining School Improvement'
 const summary = 'A two-day leadership programme that provides opportunities for deeper institutional reflection, critical analysis of existing systems and hands-on development of planning frameworks.'
 
-function Programmes(){
+export default function Workshops(){
+  const {hash,state} = useLocation()
+  const view = hash==='#contact' ? state?.view : hash
+  if(view==='#leadership') return <Leadership/>
+
   return <>
-    <Hero sheet="programmes" label="Workshops & Programmes" title="Professional Learning for Educators & School Leaders">
+    <Hero sheet="programmes" label="Workshops and Professional Programs" title="Professional Learning for Educators & School Leaders">
       <p>Practice-based workshops and programmes that build capacity, strengthen school systems and drive meaningful, long-term improvement.</p>
     </Hero>
-    <section className="program-list"><div className="eyebrow">Upcoming Programmes</div>
+    <section className="program-list" id="resources">
       <h2>Leadership Development for Schools</h2><p>Focused, high-impact programmes for school leaders and management teams.</p>
       <article>
         <Photo sheet="programmes" box={[14,527,273,227]}/>

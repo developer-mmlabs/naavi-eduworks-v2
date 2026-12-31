@@ -1,5 +1,5 @@
-import { ArrowRight, GraduationCap, Layers, Network, School, Settings, Sprout, Users, Box, Sparkles } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { GraduationCap, Layers, Network, School, Sprout, Users, Sparkles } from 'lucide-react'
+import { ServiceCards } from './Services'
 import { Hero, Action, Banner, Features, Photo } from './Design'
 
 export default function Home(){
@@ -8,21 +8,7 @@ export default function Home(){
       <p>Teacher training, professional development and end-to-end school consulting to create purposeful, future-ready learning environments.</p>
       <Action to="/services/">Explore Our Services</Action>
     </Hero>
-    <section className="offers">
-      <Link to="/services/#development">
-        <Photo sheet="home" box={[22,398,164,272]}/>
-        <Users/><h2>Teacher<br/>Training</h2>
-        <p>Practical, research-informed training to build capable, reflective and inspired educators.</p>
-        <ArrowRight className="round"/>
-      </Link>
-      <Link to="/services/#consulting">
-        <Photo sheet="home" box={[620,378,210,174]}/>
-        <School/><h2>Professional Development &amp; School Consulting</h2>
-        <p>Comprehensive support for schools across the learning ecosystem.</p>
-        <Features items={[[Layers,'School Setup'],[Box,'School Design'],[Sprout,'Curriculum & Learning Design'],[Users,'Leadership Development'],[Settings,'& More']]}/>
-        <ArrowRight className="round"/>
-      </Link>
-    </section>
+    <ServiceCards/>
     <section id="approach">
       <div className="intro"><div><small>Our Approach</small><h2>From Practice<br/>to Lasting Impact</h2></div>
         <p>We work alongside educators and school leaders to build strong practices, thoughtful learning environments and effective, sustainable schools.</p>
